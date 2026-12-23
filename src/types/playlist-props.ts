@@ -1,3 +1,9 @@
+export interface PlaylistItem {
+  id: number | string;
+  /** `MediaClip` or `Project`; `MediaClipList` in a collection. */
+  type: string;
+}
+
 export interface PlaylistProps {
   title?: string;
   description?: string;
@@ -17,4 +23,10 @@ export interface PlaylistProps {
   allowDatasource?: boolean;
   limit?: number;
   sort?: string;
+  /** `static`, `dynamic` or `collection`. An update without it makes the playlist static. */
+  listtype?: string;
+  /** The contents of a static playlist or a collection. */
+  items?: PlaylistItem[];
+  /** Tag names. */
+  cat?: string[];
 }

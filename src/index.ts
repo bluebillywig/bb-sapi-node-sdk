@@ -41,7 +41,7 @@ export { buildQuery } from './util/query-params.js';
 
 // Types
 export type { MediaClipProps } from './types/media-clip-props.js';
-export type { PlaylistProps } from './types/playlist-props.js';
+export type { PlaylistItem, PlaylistProps } from './types/playlist-props.js';
 export type { ChannelProps, ChannelConfig, ChannelDetailPageConfig } from './types/channel-props.js';
 export type { PlayoutProps } from './types/playout-props.js';
 export type { SubtitleProps } from './types/subtitle-props.js';

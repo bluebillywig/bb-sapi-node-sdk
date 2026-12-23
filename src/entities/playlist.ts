@@ -23,8 +23,15 @@ export class Playlist extends Entity implements Listable, Gettable, Creatable<Pl
     return this.sdk.sendRequest('PUT', '/sapi/playlist', { json: props });
   }
 
+  /**
+   * Update a playlist. SAPI does not keep every field that is left out: send at least `listtype`,
+   * `status`, `cat` and the contents (`items` or the query) with every update (see the README).
+   */
   async update(id: number | string, props: PlaylistProps): Promise<SapiResponse> {
-    return this.sdk.sendRequest('PUT', `/sapi/playlist/${encodeURIComponent(id)}`, { json: props });
+    // SAPI creates a new playlist when the body has no id, whatever the URL says.
+    return this.sdk.sendRequest('PUT', `/sapi/playlist/${encodeURIComponent(id)}`, {
+      json: { ...props, id: String(id) },
+    });
   }
 
   async delete(id: number | string): Promise<SapiResponse> {
