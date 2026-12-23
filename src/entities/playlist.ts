@@ -24,8 +24,8 @@ export class Playlist extends Entity implements Listable, Gettable, Creatable<Pl
   }
 
   /**
-   * Update a playlist. SAPI does not keep every field that is left out: send `status`, `cat` and,
-   * for a static playlist, `listtype` and `items` with every update (see the README).
+   * Update a playlist. SAPI does not keep every field that is left out: send at least `listtype`,
+   * `status`, `cat` and the contents (`items` or the query) with every update (see the README).
    */
   async update(id: number | string, props: PlaylistProps): Promise<SapiResponse> {
     // SAPI creates a new playlist when the body has no id, whatever the URL says.
