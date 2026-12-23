@@ -1,3 +1,9 @@
+export interface PlaylistItem {
+  id: number | string;
+  /** `MediaClip` or `Project`; `MediaClipList` in a collection. */
+  type: string;
+}
+
 export interface PlaylistProps {
   title?: string;
   description?: string;
@@ -17,4 +23,9 @@ export interface PlaylistProps {
   allowDatasource?: boolean;
   limit?: number;
   sort?: string;
+  /** `static`, `dynamic` or `collection`. Send it together with `items`. */
+  listtype?: string;
+  items?: PlaylistItem[];
+  /** Tag names. */
+  cat?: string[];
 }
